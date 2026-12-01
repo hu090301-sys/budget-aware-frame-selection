@@ -1,0 +1,31 @@
+# data & artifacts (never committed)
+data/
+pulling_raw/
+cutting/
+papers/
+renders/
+outputs/
+checkpoints/
+*.pth
+*.ply
+*.mp4
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editor / os
+.DS_Store
+*.swp
+
+# local tooling & secrets
+.claude/
+.aris/
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*

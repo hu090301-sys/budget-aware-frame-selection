@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below (and cite EndoNeRF / Deform3DGS / 3D Gaussian Splatting for the base framework and data)."
+title: "Budget-Aware Training-Frame Selection for Endoscopic 3D Gaussian Splatting"
+authors:
+  - family-names: "huchen"
+    given-names: ""
+type: software
+license: MIT
+date-released: "2026-12-01"
+keywords:
+  - frame selection
+  - 3D Gaussian Splatting
+  - endoscopic reconstruction
+  - data-efficient training
+  - EndoNeRF

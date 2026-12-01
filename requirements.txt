@@ -1,0 +1,13 @@
+# Selection + analysis tooling (this repository)
+numpy>=1.21
+scipy>=1.7
+matplotlib>=3.5
+opencv-python>=4.5
+Pillow>=9.0
+tqdm>=4.60
+
+# Training / evaluation runs additionally require the Deform3DGS base framework
+# (pinned commit b06f0a5, with patches/deform3dgs_endo_loader.patch applied).
+# Its own requirements cover the heavy stack, e.g.:
+#   torch==1.13.1  torchvision==0.14.1  torchaudio==0.13.1
+#   mmcv==1.6.0  lpips  plyfile  imageio-ffmpeg  open3d  imageio
