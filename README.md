@@ -19,9 +19,10 @@ traceable to a checked-in raw result file under `research-notes/reports/`.
   and loses −0.16 dB — the "feature-coverage paradox"
   (`research-notes/reports/iteration_final_report.md`, §5.1).
 - **Uniform skeleton + local quality swaps (V4) is the robust design.** At 30% budget on
-  the large `cutting` sequence it beats uniform by **+0.15 dB PSNR with best LPIPS
-  (0.0409)** and beats Smart V1 at every budget (+0.31 / +0.37 / +1.31 dB at 30/20/10%);
-  multi-seed PSNR std = 0.00
+  the large `cutting` sequence it beats uniform by **+0.15 dB PSNR** and beats Smart V1 at
+  every budget (+0.31 / +0.37 / +1.31 dB at 30/20/10%); multi-seed PSNR std = 0.00.
+  On LPIPS the recommended `w1_t05` variant scores 0.0415 (the `w2_t05` base variant
+  reaches 0.0409) — see `docs/results.md` §5 for the per-variant table
   (`research-notes/reports/method_v4_documentation.md`,
   `research-notes/reports/iteration_final_report.md`, §4).
 - **Effectiveness is dataset-size dependent.** The same V4 config is −1.23 dB vs. uniform
@@ -34,13 +35,15 @@ traceable to a checked-in raw result file under `research-notes/reports/`.
 ## Repository layout
 
 ```
-├── selectors/           Core selection methods (V1 quality/coverage, V2,
-│                        V4 uniform-skeleton + quality swap, V5 adaptive)
+├── selectors/           Core selection methods (V1 quality/coverage, V2
+│                        facility-location + temporal repair, V3 flow-guided;
+│                        V4/V5 are documented in docs/ and research-notes/)
 ├── scripts/             Orchestration (run_*.sh, eval_*.sh, deploy*.sh) and
 │                        analysis tools (analyze_*.py, compare_methods.py, …)
 ├── configs/             Training/schedule configs used in experiments
-├── selections/          Checked-in frame-index selections (JSON) for every
-│                        method × budget × seed — enables exact reproduction
+├── selections/          Checked-in frame-index selections (JSON) for the
+│                        uniform / random / smart methods at the tested budgets
+│                        and seeds — V4/V5 selection files are not vendored
 ├── patches/             Patch for the Deform3DGS base framework
 │                        (scene/endo_loader.py) + its generator script
 ├── docs/
@@ -53,6 +56,18 @@ traceable to a checked-in raw result file under `research-notes/reports/`.
 
 Excluded from this repository by design: datasets (`pulling_raw/`, `cutting/`), trained
 checkpoints, rendered images, downloaded papers, and deployment logs.
+
+### Code dependencies
+
+- `selectors/smart_selector.py` is the base module (per-frame signals + facility-location
+  greedy). `smart_selector_v2.py` and `flow_guided_selector.py` import it;
+  `select_frames.py` produces the uniform/random baselines.
+- `configs/*.py` are passed to Deform3DGS through `--configs`; `patches/` modifies
+  `scene/endo_loader.py` of the pinned upstream framework, which is not vendored here.
+- `scripts/analyze_*.py` and `scripts/compare_methods.py` read the raw metric JSONs under
+  `research-notes/reports/` (some write back to a local workspace path — inspect before
+  running). `scripts/run_*.sh` / `eval_*.sh` expect a configured remote workspace
+  (`REMOTE_*` placeholders).
 
 ## Method in brief
 
@@ -100,17 +115,18 @@ The base framework (Deform3DGS / 3D Gaussian Splatting) is **research-only, non-
 
 ```bash
 # 1. Produce (or reuse) a frame selection for budget 30%, seed 0
-python selectors/smart_selector_v2.py --data-dir data/pulling --budget 0.30 --seed 0 \
-       --out selections/pulling/smart_seed0_b030.json
-# Ready-made selections for all methods/budgets/seeds are in selections/.
+python selectors/smart_selector.py --data-dir data/pulling --out-dir selections \
+       --budgets 0.30 --seeds 0
+# Ready-made uniform/random/smart selections for the tested budgets and seeds live in
+# selections/; V4/V5 selection files are not included.
 
 # 2. Train the base framework on the selected frames (see configs/ for schedules),
 #    then render and score with the evaluation protocol in docs/experiments.md:
 #    PSNR / SSIM / LPIPS / RMSE, interpolation and extrapolation views reported
 #    separately, results written to a JSON matching research-notes/reports/*.json.
 
-# 3. Compare methods
-python scripts/compare_methods.py --results research-notes/reports/cutting_results.json
+# 3. Inspect results with the analysis helpers in scripts/ (they read the JSONs in
+#    research-notes/reports/; several have no CLI flags and write to a local path)
 ```
 
 Evaluation protocol rules that matter (full version in

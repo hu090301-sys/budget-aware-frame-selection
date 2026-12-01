@@ -67,14 +67,16 @@ beats both aggressive (θ=0.03) and extreme (θ=0.10) variants.
 - **Loses:** −1.23 dB vs. uniform on the small `pulling` sequence (the swap aggressiveness
   that helps a 156-frame sequence overfits a 63-frame one).
 
-## V5 — Adaptive parameters (`selectors/fix_v5_selector.py`)
+## V5 — Adaptive parameters (documentation only)
 
 Per-dataset adaptation of the swap window/threshold (e.g., more conservative swaps on
 small sequences) to close V4's small-sequence regression while keeping its large-sequence
 gain.
 
-- Status: implemented and run; full metric tables are not consolidated into checked-in raw
-  files, so this repository quotes no V5 numbers. Consolidation is the first pending task
+- Status: implemented and run on the remote workspace; full metric tables are not
+  consolidated into checked-in raw files, so this repository quotes no V5 numbers.
+  `selectors/fix_v5_selector.py` is a one-off syntax-fix helper for that remote script,
+  **not** the V5 selector implementation. Consolidation is the first pending task
   (see `research-notes/plan/`).
 
 ## Evaluation tooling

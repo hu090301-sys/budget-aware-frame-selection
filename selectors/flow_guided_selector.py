@@ -20,15 +20,12 @@ import json
 import os
 import sys
 import numpy as np
-from pathlib import Path
 
 # Import V1 components
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from smart_selector import (
-    load_dataset, fixed_splits, compute_signals, build_phi,
-    appearance_arc, kernel_matrix, facility_greedy,
-    SIGMA_FEAT, SIGMA_TIME, QUALITY_RHO, WEIGHT_CHANGE,
-    RANDOM_SEEDS, DEFAULT_TEST_EVERY, MAX_TS_GAP_POOL
+    load_dataset, fixed_splits, compute_signals,
+    RANDOM_SEEDS, DEFAULT_TEST_EVERY
 )
 
 

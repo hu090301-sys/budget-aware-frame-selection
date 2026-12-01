@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from smart_selector import (
     load_dataset, fixed_splits, compute_signals, build_phi,
     appearance_arc, kernel_matrix, facility_greedy,
-    SIGMA_FEAT, SIGMA_TIME, QUALITY_RHO, WEIGHT_CHANGE,
+    SIGMA_FEAT, SIGMA_TIME, WEIGHT_CHANGE,
     RANDOM_SEEDS, DEFAULT_TEST_EVERY, MAX_TS_GAP_POOL
 )
 

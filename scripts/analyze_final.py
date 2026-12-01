@@ -3,7 +3,6 @@
 Final analysis: compare pulling vs cutting, budget trends, and make recommendation.
 """
 import json
-import sys
 from pathlib import Path
 
 REMOTE_RUNS = "/home/REMOTE_DATA_ROOT/REMOTE_USER/NewFrameSelector/runs"

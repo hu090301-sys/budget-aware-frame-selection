@@ -6,7 +6,6 @@ Compares smart vs uniform selection at different budget levels.
 """
 import json
 import argparse
-from pathlib import Path
 
 
 def load_results(path):

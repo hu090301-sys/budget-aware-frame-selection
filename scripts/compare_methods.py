@@ -5,7 +5,6 @@ Comprehensive method comparison: V1 vs V2 vs Flow-Guided vs Uniform.
 评估各方法在 cutting 数据集上的表现。
 """
 import json
-import sys
 from pathlib import Path
 
 # Known results

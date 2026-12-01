@@ -8,7 +8,6 @@ Analyze V2 temporal repair results and compare with V1 and Uniform.
 3. Interp/Extrap 性能差距
 """
 import json
-import sys
 from pathlib import Path
 
 # Results from previous experiments
